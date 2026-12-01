@@ -44,6 +44,24 @@ public class matriz {
             }
             System.out.println();
         }
+        // 3. Contar butacas libres y ocupadas
+        int libres = 0;
+        int ocupadas = 0;
+
+        for (int i = 0; i < butacas.length; i++) {
+            for (int j = 0; j < butacas[i].length; j++) {
+                if (butacas[i][j] == 'L') { // Si usáis números, cambiad 'L' por 0
+                    libres++;
+                } else {
+                    ocupadas++;
+                }
+            }
+        }
+
+        System.out.println("\n=== RESUMEN DE LA SALA ===");
+        System.out.println("Butacas ocupadas: " + ocupadas);
+        System.out.println("Butacas libres: " + libres);
+
 
         sc.close();
     }
