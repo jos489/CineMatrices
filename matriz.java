@@ -1,16 +1,52 @@
+import java.util.Scanner;
+
 public class matriz {
     public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
 
-        char[][] butacas = new char[4][5];
-
-
-        for (int fila = 0; fila < butacas.length; fila++) {
-            for (int columna = 0; columna < butacas[fila].length; columna++) {
-                butacas[fila][columna] = 'L';
+        // Vuestra matriz de 4x5 (si la tenéis como int[][] con 0, cambiad 'L' por 0 y 'O' por 1)
+        char[][] butacas = new char;
+        for (int i = 0; i < butacas.length; i++) {
+            for (int j = 0; j < butacas[i].length; j++) {
+                butacas[i][j] = 'L';
             }
         }
 
-        System.out.println("La sala está preparada.");
+        // 1. Mostrar mapa de 4 filas y 5 columnas de forma ordenada
+        System.out.println("=== MAPA DE BUTACAS ===");
+        System.out.println("    0 1 2 3 4");
+        for (int i = 0; i < butacas.length; i++) {
+            System.out.print("F" + i + ": ");
+            for (int j = 0; j < butacas[i].length; j++) {
+                System.out.print(butacas[i][j] + " ");
+            }
+            System.out.println();
+        }
+
+        // 2. Pedir fila y columna por teclado y reservar si está en los límites
+        System.out.print("\nIntroduce fila (0-3): ");
+        int fila = sc.nextInt();
+        System.out.print("Introduce columna (0-4): ");
+        int columna = sc.nextInt();
+
+        if (fila >= 0 && fila < butacas.length && columna >= 0 && columna < butacas.length) {
+            butacas[fila][columna] = 'O'; // Ocupada
+            System.out.println("Butaca reservada correctamente.");
+        } else {
+            System.out.println("Error: Coordenadas fuera de los límites.");
+        }
+
+        // Mostrar mapa actualizado
+        System.out.println("\n=== MAPA ACTUALIZADO ===");
+        for (int i = 0; i < butacas.length; i++) {
+            for (int j = 0; j < butacas[i].length; j++) {
+                System.out.print(butacas[i][j] + " ");
+            }
+            System.out.println();
+        }
+
+        sc.close();
     }
 }
+
 
